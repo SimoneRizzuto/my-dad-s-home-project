@@ -22,7 +22,7 @@ public partial class InteractionAllocator : Node
 	{
 		var allInteractables = GetTree().CurrentScene
 			.GetChildrenRecursive<InteractableModule>()
-			.Where(x => x.TriggerMode == TriggerMode.Input)
+			.Where(x => x.TriggerMode == TriggerMode.Input && x.ProcessMode != ProcessModeEnum.Disabled)
 			.ToList();
 		
 		ClearOutInRangeInteractables(allInteractables);
