@@ -30,6 +30,7 @@ InitialAnimation = "idle right"
 position = Vector2(237, 66)
 scale = Vector2(1.33105, 1.33908)
 TriggerMode = 1
+DisableOnInteract = true
 
 [node name="DadKnocksSceneSetupAction" type="Node2D" parent="OliverBedroom/DadKnocksTrigger"]
 script = ExtResource("4_e82rh")
@@ -66,7 +67,7 @@ IsHoldingPlate = true
 
 [node name="DoorModule" parent="." instance=ExtResource("12_7bof6")]
 position = Vector2(222, 54)
-scale = Vector2(1, 1)
 Type = 1
+Locked = true
 DoorName = "oliver bedroom"
 ExitDirection = 1
