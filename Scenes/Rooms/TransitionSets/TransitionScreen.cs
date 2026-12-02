@@ -48,7 +48,7 @@ public partial class TransitionScreen : CanvasLayer
 		switch (SetId)
 		{
 			case 1:
-				SaveManager.SaveGameData(1);
+				// If pressing new game, it will open the first set. We don't want to override their previous save until they get far enough to warrant it.
 				break;
 			case 2:
 				SaveManager.SaveGameData(2);
