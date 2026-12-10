@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://cap325m8jhcqw"]
+[gd_scene load_steps=14 format=3 uid="uid://cap325m8jhcqw"]
 
 [ext_resource type="PackedScene" uid="uid://bggt6ckifdcow" path="res://Scenes/Player/Oliver.tscn" id="1_8gmls"]
 [ext_resource type="PackedScene" uid="uid://cyoekyq6ui657" path="res://Scenes/Rooms/OliverBedroom.tscn" id="2_8xlvl"]
@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ci3t7wpbmy852" path="res://Scenes/Actors/Papa.tscn" id="6_mvq4p"]
 [ext_resource type="Script" path="res://Scripts/Shared/Modules/Interactables/Custom/EnableBackOnComputerTriggerAction.cs" id="7_o5g3m"]
 [ext_resource type="Script" path="res://Scripts/Shared/Modules/Interactables/DialogueTriggerAction.cs" id="8_ygcud"]
+[ext_resource type="Script" path="res://Scripts/Shared/Modules/Interactables/ToggleDoorLockAction.cs" id="9_qp730"]
 [ext_resource type="Script" path="res://Scripts/Shared/Modules/Interactables/Custom/EnableWindow.cs" id="10_6glir"]
 [ext_resource type="PackedScene" uid="uid://cvyko5jswa0cn" path="res://Scenes/Modules/Door/DoorModule.tscn" id="12_7bof6"]
 
@@ -41,6 +42,10 @@ Title = "dad_walks_in"
 
 [node name="EnableBackOnComputerTriggerAction" type="Node" parent="OliverBedroom/DadKnocksTrigger"]
 script = ExtResource("7_o5g3m")
+
+[node name="ToggleDoorLockAction" type="Node" parent="OliverBedroom/DadKnocksTrigger"]
+script = ExtResource("9_qp730")
+DoorName = "oliver bedroom"
 
 [node name="BackOnComputerTrigger" parent="OliverBedroom" instance=ExtResource("3_g8cnf")]
 process_mode = 4
