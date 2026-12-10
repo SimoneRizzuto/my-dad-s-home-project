@@ -85,8 +85,8 @@ public partial class DoorModule : Node2D
 
 	private void DisableInteractableIfLocked()
 	{
-		if (!Locked) return;
-		GetChild<InteractableModule>(0).ProcessMode = ProcessModeEnum.Disabled;
+		var interactableModule = GetChild<InteractableModule>(0);
+		interactableModule.ProcessMode = Locked ? ProcessModeEnum.Disabled : ProcessModeEnum.Inherit;
 	}
 }
 

@@ -6,11 +6,11 @@ using MyFathersHomeProject.Scripts.Shared.Modules.Door;
 namespace MyFathersHomeProject.Scripts.Shared.Modules.Interactables;
 
 [GlobalClass]
-public partial class ToggleDoorLockAction : Node
+public partial class ToggleDoorLockAction : Node, IAction
 {
 	[Export] public string DoorName = "";
 
-	public override void _Process(double delta)
+	public void Action()
 	{
 		var tree = GetTree();
 		
