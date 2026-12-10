@@ -36,7 +36,18 @@ public partial class ClothesMoveToHeadAction : Node, IAction
 				bedsideDrawer.ProcessMode = ProcessModeEnum.Inherit;
 			}
 		}
-		
-		QueueFree();
+	}
+
+	public override void _Process(double delta)
+	{
+		DespawnIfAlreadyPutAway();
+	}
+
+	private void DespawnIfAlreadyPutAway()
+	{
+		if (SceneStates.Instance.ClothesPutAway)
+		{
+			GetParent().GetParent().QueueFree();
+		}
 	}
 }
