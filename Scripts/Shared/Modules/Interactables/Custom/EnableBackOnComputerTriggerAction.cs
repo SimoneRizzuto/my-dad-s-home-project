@@ -7,7 +7,7 @@ public partial class EnableBackOnComputerTriggerAction : Node, IAction
 {
     public void Action()
     {
-        if (!SceneStates.Instance.ClothesBeingHeld)
+        if (!SceneStates.Instance.Data.ClothesBeingHeld)
         {
             var backOnComputerTrigger = GetParent().GetParent().GetNode("BackOnComputerTrigger");
             backOnComputerTrigger.ProcessMode = ProcessModeEnum.Inherit;

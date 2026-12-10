@@ -5,6 +5,7 @@ using MyFathersHomeProject.SaveFiles;
 using MyFathersHomeProject.Scripts.Camera;
 using MyFathersHomeProject.Scripts.Shared.Constants;
 using MyFathersHomeProject.Scripts.Shared.Extensions;
+using MyFathersHomeProject.Scripts.Singletons.SceneStates;
 using MyFathersHomeProject.Scripts.Singletons.SceneSwitcher;
 
 namespace MyFathersHomeProject.Scripts.Menus;
@@ -105,6 +106,9 @@ public partial class MenuModule : CanvasLayer
 
 	public void GoToMainMenu()
 	{
+		// reset SceneStates
+		SceneStates.Instance.ResetStateData();
+
 		SetBackgroundTransparency();
 		ExitButton.Text = "Not Now";
 		LetsContinueButton.Text = "Go Inside";

@@ -18,7 +18,7 @@ public partial class DadKnocksSceneSetupAction : Node, IAction
         {
             DialogueDirector.Instance.CloseAllDoors();
             
-            if (!SceneStates.Instance.ClothesBeingHeld)
+            if (!SceneStates.Instance.Data.ClothesBeingHeld)
             {
                 GetParent().QueueFree();
             }

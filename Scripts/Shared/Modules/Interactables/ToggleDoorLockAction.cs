@@ -2,6 +2,7 @@ using Godot;
 using System.Linq;
 using MyFathersHomeProject.Scripts.Shared.Constants;
 using MyFathersHomeProject.Scripts.Shared.Modules.Door;
+using MyFathersHomeProject.Scripts.Singletons.SceneStates;
 
 namespace MyFathersHomeProject.Scripts.Shared.Modules.Interactables;
 
@@ -20,6 +21,12 @@ public partial class ToggleDoorLockAction : Node, IAction
 		foreach (var node in nodes.Where(node => node.DoorName == DoorName))
 		{
 			node.Locked = !node.Locked;
+
+			if (node.DoorName == "oliver bedroom")
+			{
+				SceneStates.Instance.Data.BedroomDoorOpened = true;
+			}
+
 			break;
 		}
 	}

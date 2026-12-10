@@ -17,7 +17,7 @@ public partial class ClothesMoveToDrawerAction : Node, IAction
         var clothes = Oliver.GetChildren().FirstOrDefault(x => x.Name == "Clothes");
         clothes?.QueueFree();
         
-        SceneStates.Instance.ClothesPutAway = true;
+        SceneStates.Instance.Data.ClothesPutAway = true;
         
         QueueFree();
     }

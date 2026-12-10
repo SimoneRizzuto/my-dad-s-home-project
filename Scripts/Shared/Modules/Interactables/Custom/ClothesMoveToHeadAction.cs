@@ -29,7 +29,7 @@ public partial class ClothesMoveToHeadAction : Node, IAction
 			ClothesSprite2D.Texture = PickUpTexture;
 			ClothesSprite2D.Position = new(-5, -22);
 			
-			SceneStates.Instance.ClothesPickedUp = true;
+			SceneStates.Instance.Data.ClothesPickedUp = true;
 			
 			if (bedsideDrawer != null)
 			{
@@ -45,7 +45,7 @@ public partial class ClothesMoveToHeadAction : Node, IAction
 
 	private void DespawnIfAlreadyPutAway()
 	{
-		if (SceneStates.Instance.ClothesPutAway)
+		if (SceneStates.Instance.Data.ClothesPutAway)
 		{
 			GetParent().GetParent().QueueFree();
 		}
