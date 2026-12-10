@@ -43,10 +43,6 @@ Title = "dad_walks_in"
 [node name="EnableBackOnComputerTriggerAction" type="Node" parent="OliverBedroom/DadKnocksTrigger"]
 script = ExtResource("7_o5g3m")
 
-[node name="ToggleDoorLockAction" type="Node" parent="OliverBedroom/DadKnocksTrigger"]
-script = ExtResource("9_qp730")
-DoorName = "oliver bedroom"
-
 [node name="BackOnComputerTrigger" parent="OliverBedroom" instance=ExtResource("3_g8cnf")]
 process_mode = 4
 z_index = 4096
@@ -62,6 +58,10 @@ Title = "back_on_the_computer"
 
 [node name="EnableWindow" type="Node" parent="OliverBedroom/BackOnComputerTrigger"]
 script = ExtResource("10_6glir")
+
+[node name="ToggleDoorLockAction" type="Node" parent="OliverBedroom/BackOnComputerTrigger"]
+script = ExtResource("9_qp730")
+DoorName = "oliver bedroom"
 
 [node name="Papa" parent="." instance=ExtResource("6_mvq4p")]
 visible = false
