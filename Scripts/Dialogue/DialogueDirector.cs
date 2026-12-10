@@ -20,14 +20,14 @@ public partial class DialogueDirector : Node2D, IAsyncDialogueVariables, IDispos
 {
     public static DialogueDirector Instance { get; private set; }
     
-    private bool _inCutscene;
+    private bool inCutscene;
     
     private double millisecondsToPass = 1000;
     public Task ActionCompleted => ActionGiven.Task;
     public TaskCompletionSource ActionGiven { get; set; } = new();
     private readonly Stopwatch stopwatch = new();
     
-    private DirectorDirection _directorDirectionToPlay;
+    private DirectorDirection directorDirectionToPlay;
     
     public override void _Ready()
     {
@@ -65,8 +65,8 @@ public partial class DialogueDirector : Node2D, IAsyncDialogueVariables, IDispos
     
     public void TriggerCutscene(Resource dialogueResource, string title)
     {
-        if (_inCutscene) return;
-        _inCutscene = true;
+        if (inCutscene) return;
+        inCutscene = true;
         
         SetActorsCharacterState(CharacterState.Cutscene);
         ShowDialogueBalloon(dialogueResource, title);
@@ -205,14 +205,14 @@ public partial class DialogueDirector : Node2D, IAsyncDialogueVariables, IDispos
     private async Task SetupActionTask(DirectorDirection dialogueDirection)
     {
         ActionGiven = new TaskCompletionSource();
-        _directorDirectionToPlay = dialogueDirection;
+        directorDirectionToPlay = dialogueDirection;
         await ActionCompleted;
     }
     
     private void FinishTask()
     {
         stopwatch.Reset();
-        _directorDirectionToPlay = DirectorDirection.Nothing;
+        directorDirectionToPlay = DirectorDirection.Nothing;
         ActionGiven.TrySetResult();
     }
     
@@ -243,7 +243,7 @@ public partial class DialogueDirector : Node2D, IAsyncDialogueVariables, IDispos
         {
             if (door is DoorModule doorModule)
             {
-                doorModule.EnableNavigationAction(enable);
+                doorModule.Locked = enable;
             }
         }
     }
@@ -252,7 +252,7 @@ public partial class DialogueDirector : Node2D, IAsyncDialogueVariables, IDispos
     {
         if (Oliver.Instance?.CharacterState != CharacterState.Cutscene) return;
         
-        switch (_directorDirectionToPlay)
+        switch (directorDirectionToPlay)
         {
             case DirectorDirection.Nothing:
                 break;
@@ -288,7 +288,7 @@ public partial class DialogueDirector : Node2D, IAsyncDialogueVariables, IDispos
     {
         await ToSignal(GetTree().CreateTimer(0.1), SceneTreeTimer.SignalName.Timeout);
         
-        _inCutscene = false;
+        inCutscene = false;
         SetActorsCharacterState(CharacterState.Gameplay);
     }
     
